@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DineFlow — A Smarter Way to Run Your Restaurant</title>
+<meta name="description" content="DineFlow — premium restaurant management demo. Order food, explore the menu, and preview the admin dashboard." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<!-- Charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<!-- Styles -->
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     TOAST STACK
+     ============================================================ -->
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- ============================================================
+     DEMO BADGE
+     ============================================================ -->
+<div class="demo-badge">
+  <span class="dot"></span>
+  DEMO · No real payments
+</div>
+
+<!-- ============================================================
+     CUSTOMER SITE
+     ============================================================ -->
+<div id="customerApp">
+
+  <!-- NAVBAR -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand" onclick="goCustomerHome(event)">
+        <span class="brand-mark"><i data-lucide="utensils-crossed" style="width:20px;height:20px"></i></span>
+        Dine<span class="brand-dot">Flow</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#menu" class="nav-link" data-nav="menu">Menu</a>
+        <a href="#offers" class="nav-link" data-nav="offers">Offers</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+          <i data-lucide="moon" style="width:18px;height:18px" id="themeIcon"></i>
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="showAdmin()">
+          <i data-lucide="layout-dashboard" style="width:16px;height:16px"></i>
+          Admin
+        </button>
+        <button class="btn btn-primary btn-sm cart-btn" onclick="openCart()">
+          <i data-lucide="shopping-bag" style="width:16px;height:16px"></i>
+          Cart
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="btn-ghost mobile-toggle" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" style="width:22px;height:22px"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="btn-ghost" style="align-self:flex-end" onclick="toggleMobileMenu()">
+      <i data-lucide="x" style="width:26px;height:26px"></i>
+    </button>
+    <a href="#home" class="nav-link" onclick="toggleMobileMenu()">Home</a>
+    <a href="#menu" class="nav-link" onclick="toggleMobileMenu()">Menu</a>
+    <a href="#offers" class="nav-link" onclick="toggleMobileMenu()">Offers</a>
+    <a href="#about" class="nav-link" onclick="toggleMobileMenu()">About</a>
+    <a href="#contact" class="nav-link" onclick="toggleMobileMenu()">Contact</a>
+    <button class="btn btn-outline" style="margin-top:20px" onclick="showAdmin();toggleMobileMenu()">Open Admin Dashboard</button>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          Now taking orders · Free delivery over $40
+        </div>
+        <h1>Crafted flavors,<br><em>delivered</em> with care.</h1>
+        <p class="hero-sub">
+          A modern restaurant experience with hand-crafted dishes, real-time order tracking, and a premium dining feel — right at your table or your door.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" onclick="scrollToSection('menu')">
+            <i data-lucide="utensils" style="width:18px;height:18px"></i>
+            Explore Menu
+          </button>
+          <button class="btn btn-outline btn-lg" onclick="scrollToSection('offers')">
+            <i data-lucide="tag" style="width:18px;height:18px"></i>
+            View Offers
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">4.9★</div>
+            <div class="hero-stat-label">Rated by diners</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">32min</div>
+            <div class="hero-stat-label">Avg. delivery</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">12k+</div>
+            <div class="hero-stat-label">Orders served</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=85" alt="Premium dish" />
+        </div>
+        <div class="hero-float-card card-1">
+          <div class="float-icon" style="background:var(--orange)">
+            <i data-lucide="flame" style="width:20px;height:20px"></i>
+          </div>
+          <div>
+            <div class="float-label">Hot & fresh</div>
+            <div class="float-val">Chef's Special</div>
+          </div>
+        </div>
+        <div class="hero-float-card card-2">
+          <div class="float-icon" style="background:var(--success)">
+            <i data-lucide="check-circle-2" style="width:20px;height:20px"></i>
+          </div>
+          <div>
+            <div class="float-label">Live now</div>
+            <div class="float-val">1,204 orders</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES + MENU -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Our Menu</div>
+          <h2 class="section-title">Find your next favorite</h2>
+          <p class="section-desc">Hand-picked dishes crafted with fresh ingredients — filtered by your mood.</p>
+        </div>
+        <div class="admin-search" style="max-width:280px">
+          <i data-lucide="search" style="width:18px;height:18px;color:var(--text-muted)"></i>
+          <input type="text" placeholder="Search dishes..." id="menuSearch" oninput="renderMenu()" />
+        </div>
+      </div>
+
+      <div class="category-scroll" id="categoryScroll" style="margin-bottom:32px"></div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="section" id="offers" style="padding-top:0">
+    <div class="container">
+      <div class="offer-banner">
+        <div class="offer-content">
+          <span class="badge badge-orange" style="margin-bottom:14px">Limited Offer</span>
+          <h2>Get 20% off your first order</h2>
+          <p>Use code <strong style="color:#fff">DINEFLOW20</strong> at checkout. Valid for all first-time customers this week.</p>
+          <button class="btn btn-primary btn-lg" onclick="scrollToSection('menu')">
+            Order Now <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+          </button>
+        </div>
+        <div class="offer-visual">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=85" alt="Pizza offer" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">About Us</div>
+          <h2 class="section-title">A kitchen built around people</h2>
+          <p class="section-desc">DineFlow started with a simple idea: serve great food, fast, with a premium feel that respects both the diner and the team behind the plate.</p>
+        </div>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+          </div>
+          <p class="testimonial-text">"The food arrived hot, beautifully packaged, and tasted even better than the photos. DineFlow feels like a premium experience end-to-end."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/100?img=32" alt="Sarah" />
+            <div>
+              <div class="testimonial-name">Sarah Mitchell</div>
+              <div class="testimonial-role">Regular customer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+          </div>
+          <p class="testimonial-text">"Ordering takes 30 seconds and the tracking is spot-on. This is what every restaurant website should feel like."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/100?img=12" alt="James" />
+            <div>
+              <div class="testimonial-name">James Carter</div>
+              <div class="testimonial-role">Food blogger</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+            <i data-lucide="star" style="width:16px;height:16px;fill:#FBBF24"></i>
+          </div>
+          <p class="testimonial-text">"Our team orders here every Friday. Consistent quality, beautiful UI, zero friction. Highly recommend."</p>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://i.pravatar.cc/100?img=45" alt="Priya" />
+            <div>
+              <div class="testimonial-name">Priya Sharma</div>
+              <div class="testimonial-role">Office manager</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Contact</div>
+          <h2 class="section-title">Visit us or say hello</h2>
+          <p class="section-desc">We're open daily from 11:00 AM to 11:00 PM. Drop us a message — we read every one.</p>
+        </div>
+      </div>
+      <div class="testimonial-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="testimonial-card">
+          <div class="stat-icon orange" style="margin-bottom:16px"><i data-lucide="map-pin" style="width:22px;height:22px"></i></div>
+          <h4 style="font-size:17px;margin-bottom:6px">Our location</h4>
+          <p style="color:var(--text-muted);font-size:14px">125 Gourmet Avenue, Downtown District, New York, NY 10001</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="stat-icon green" style="margin-bottom:16px"><i data-lucide="phone" style="width:22px;height:22px"></i></div>
+          <h4 style="font-size:17px;margin-bottom:6px">Call us</h4>
+          <p style="color:var(--text-muted);font-size:14px">+1 (555) 012-3456<br>Mon–Sun · 9:00 AM – 11:00 PM</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="stat-icon blue" style="margin-bottom:16px"><i data-lucide="mail" style="width:22px;height:22px"></i></div>
+          <h4 style="font-size:17px;margin-bottom:6px">Email us</h4>
+          <p style="color:var(--text-muted);font-size:14px">hello@dineflow.demo<br>Press & partnerships welcome</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand" style="color:#fff">
+            <span class="brand-mark"><i data-lucide="utensils-crossed" style="width:20px;height:20px"></i></span>
+            Dine<span class="brand-dot">Flow</span>
+          </div>
+          <p>A smarter way to run your restaurant. Premium customer experience, powerful admin tools, real-time operations.</p>
+          <div class="footer-social">
+            <a href="#" onclick="event.preventDefault()"><i data-lucide="instagram" style="width:16px;height:16px"></i></a>
+            <a href="#" onclick="event.preventDefault()"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+            <a href="#" onclick="event.preventDefault()"><i data-lucide="facebook" style="width:16px;height:16px"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#menu" onclick="scrollToSection('menu')">Menu</a></li>
+            <li><a href="#offers" onclick="scrollToSection('offers')">Offers</a></li>
+            <li><a href="#" onclick="showAdmin();return false">Admin Demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about" onclick="scrollToSection('about')">About</a></li>
+            <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+            <li><a href="#" onclick="event.preventDefault()">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#" onclick="event.preventDefault()">Privacy</a></li>
+            <li><a href="#" onclick="event.preventDefault()">Terms</a></li>
+            <li><a href="#" onclick="event.preventDefault()">Licenses</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 DineFlow · Demo product for portfolio purposes</p>
+        <p>Built with HTML, CSS & Vanilla JavaScript</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     ADMIN DASHBOARD
+     ============================================================ -->
+<div id="adminApp" class="hidden">
+  <div class="admin-shell">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-brand">
+        <span class="brand-mark"><i data-lucide="utensils-crossed" style="width:18px;height:18px"></i></span>
+        Dine<span style="color:var(--orange)">Flow</span>
+      </div>
+      <nav class="admin-nav">
+        <div class="admin-nav-label">Main</div>
+        <a class="admin-link active" data-admin="overview" onclick="switchAdminPage('overview')">
+          <i data-lucide="layout-dashboard" style="width:18px;height:18px"></i> Overview
+        </a>
+        <a class="admin-link" data-admin="orders" onclick="switchAdminPage('orders')">
+          <i data-lucide="receipt" style="width:18px;height:18px"></i> Orders
+        </a>
+        <a class="admin-link" data-admin="products" onclick="switchAdminPage('products')">
+          <i data-lucide="utensils" style="width:18px;height:18px"></i> Products
+        </a>
+        <a class="admin-link" data-admin="customers" onclick="switchAdminPage('customers')">
+          <i data-lucide="users" style="width:18px;height:18px"></i> Customers
+        </a>
+        <div class="admin-nav-label">Insights</div>
+        <a class="admin-link" data-admin="analytics" onclick="switchAdminPage('analytics')">
+          <i data-lucide="bar-chart-3" style="width:18px;height:18px"></i> Analytics
+        </a>
+        <a class="admin-link" data-admin="settings" onclick="switchAdminPage('settings')">
+          <i data-lucide="settings" style="width:18px;height:18px"></i> Settings
+        </a>
+      </nav>
+      <div class="admin-user">
+        <div class="admin-user-avatar">DF</div>
+        <div>
+          <div class="admin-user-name">DineFlow Admin</div>
+          <div class="admin-user-role">Demo Mode</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="theme-toggle" onclick="toggleSidebar()" id="sidebarToggle" style="display:none">
+            <i data-lucide="menu" style="width:18px;height:18px"></i>
+          </button>
+          <h1 id="adminPageTitle">Overview</h1>
+        </div>
+        <div class="admin-topbar-actions">
+          <div class="admin-search">
+            <i data-lucide="search" style="width:16px;height:16px;color:var(--text-muted)"></i>
+            <input type="text" placeholder="Search..." oninput="adminGlobalSearch(this.value)" />
+          </div>
+          <button class="theme-toggle" onclick="toggleTheme()">
+            <i data-lucide="moon" style="width:18px;height:18px"></i>
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="showCustomer()">
+            <i data-lucide="store" style="width:16px;height:16px"></i> View Store
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-content">
+
+        <!-- OVERVIEW -->
+        <div class="admin-page active" id="page-overview">
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h3>Revenue Analytics</h3>
+                  <p class="text-muted">Last 7 days performance</p>
+                </div>
+                <span class="badge badge-success">+18.2%</span>
+              </div>
+              <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h3>Orders</h3>
+                  <p class="text-muted">Status distribution</p>
+                </div>
+              </div>
+              <div class="chart-wrap"><canvas id="ordersChart"></canvas></div>
+            </div>
+          </div>
+          <div class="charts-grid" style="grid-template-columns:1fr 1.6fr">
+            <div class="chart-card">
+              <div class="chart-head"><h3>Popular Products</h3></div>
+              <div class="pop-list" id="popList"></div>
+            </div>
+            <div class="table-card">
+              <div class="table-head">
+                <h3>Recent Orders</h3>
+                <button class="btn btn-outline btn-sm" onclick="switchAdminPage('orders')">View all</button>
+              </div>
+              <div class="table-wrap" id="recentOrders"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDERS -->
+        <div class="admin-page" id="page-orders">
+          <div class="table-card">
+            <div class="table-head">
+              <h3>All Orders</h3>
+              <div class="filter-chips" id="orderFilters"></div>
+            </div>
+            <div class="table-wrap" id="ordersTable"></div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="admin-page" id="page-products">
+          <div class="table-card">
+            <div class="table-head">
+              <h3>Products</h3>
+              <button class="btn btn-primary btn-sm" onclick="openProductModal()">
+                <i data-lucide="plus" style="width:16px;height:16px"></i> Add Product
+              </button>
+            </div>
+            <div class="table-wrap" id="productsTable"></div>
+          </div>
+        </div>
+
+        <!-- CUSTOMERS -->
+        <div class="admin-page" id="page-customers">
+          <div class="table-card">
+            <div class="table-head">
+              <h3>Customers</h3>
+              <div class="admin-search">
+                <i data-lucide="search" style="width:16px;height:16px;color:var(--text-muted)"></i>
+                <input type="text" placeholder="Search customers..." id="customerSearch" oninput="renderCustomers()" />
+              </div>
+            </div>
+            <div class="table-wrap" id="customersTable"></div>
+          </div>
+        </div>
+
+        <!-- ANALYTICS -->
+        <div class="admin-page" id="page-analytics">
+          <div class="charts-grid" style="grid-template-columns:1fr">
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h3>Monthly Revenue Trend</h3>
+                  <p class="text-muted">Last 6 months</p>
+                </div>
+              </div>
+              <div class="chart-wrap" style="height:340px"><canvas id="analyticsChart"></canvas></div>
+            </div>
+          </div>
+          <div class="stats-grid" style="margin-top:24px">
+            <div class="stat-card">
+              <div class="stat-label">Avg. Order Value</div>
+              <div class="stat-value" id="avgOrderAnalytics">$0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Repeat Customers</div>
+              <div class="stat-value" id="repeatCustomersAnalytics">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Completion Rate</div>
+              <div class="stat-value" id="completionRateAnalytics">0%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Top Category</div>
+              <div class="stat-value" id="topCategoryAnalytics">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="admin-page" id="page-settings">
+          <div class="table-card" style="padding:32px">
+            <h3 style="margin-bottom:24px">Restaurant Settings</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Restaurant Name</label>
+                <input class="form-input" value="DineFlow Kitchen" id="setName" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input class="form-input" value="+1 (555) 012-3456" id="setPhone" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Address</label>
+              <input class="form-input" value="125 Gourmet Avenue, Downtown District, New York" id="setAddress" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Delivery Fee ($)</label>
+                <input class="form-input" type="number" value="4.99" id="setDeliveryFee" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Min. Order ($)</label>
+                <input class="form-input" type="number" value="15" id="setMinOrder" step="0.01" />
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveSettings()">
+              <i data-lucide="save" style="width:16px;height:16px"></i> Save Settings
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CART DRAWER
+     ============================================================ -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="btn-ghost" onclick="closeCart()"><i data-lucide="x" style="width:22px;height:22px"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+    <div class="cart-row"><span>Delivery</span><span id="cartDelivery">$4.99</span></div>
+    <div class="cart-row total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="btn btn-primary" style="width:100%" onclick="checkout()">
+      <i data-lucide="credit-card" style="width:16px;height:16px"></i> Checkout (Demo)
+    </button>
+  </div>
+</aside>
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+<div class="modal-wrap" id="modalWrap" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- ============================================================
+     APP SCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   STATE
+   ============================================================ */
+const LS_KEY = 'dineflow_state_v1';
+let state = {
+  categories: [
+    { id: 'burgers', name: 'Burgers', emoji: '🍔' },
+    { id: 'pizza', name: 'Pizza', emoji: '🍕' },
+    { id: 'pasta', name: 'Pasta', emoji: '🍝' },
+    { id: 'sushi', name: 'Sushi', emoji: '🍣' },
+    { id: 'salads', name: 'Salads', emoji: '🥗' },
+    { id: 'desserts', name: 'Desserts', emoji: '🍰' }
+  ],
+  products: [
+    { id: 'p1', name: 'Signature Smash Burger', desc: 'Double patty, aged cheddar, house sauce, brioche bun.', price: 14.50, cat: 'burgers', rating: 4.9, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80', tag: 'Bestseller' },
+    { id: 'p2', name: 'Truffle Mushroom Pizza', desc: 'Wood-fired crust, truffle cream, wild mushrooms, mozzarella.', price: 18.90, cat: 'pizza', rating: 4.8, img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80', tag: 'Chef\'s Pick' },
+    { id: 'p3', name: 'Creamy Alfredo Pasta', desc: 'Fettuccine, parmesan cream, garlic, fresh basil.', price: 15.75, cat: 'pasta', rating: 4.7, img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80', tag: '' },
+    { id: 'p4', name: 'Rainbow Sushi Platter', desc: '12 pieces of premium nigiri & maki, chef selection.', price: 24.00, cat: 'sushi', rating: 4.9, img: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&q=80', tag: 'Premium' },
+    { id: 'p5', name: 'Caesar Garden Salad', desc: 'Crisp romaine, parmesan, croutons, house caesar dressing.', price: 11.50, cat: 'salads', rating: 4.6, img: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=600&q=80', tag: '' },
+    { id: 'p6', name: 'Molten Chocolate Cake', desc: 'Warm chocolate lava, vanilla bean ice cream, berries.', price: 9.50, cat: 'desserts', rating: 4.9, img: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=600&q=80', tag: 'Must Try' },
+    { id: 'p7', name: 'Classic Cheeseburger', desc: 'Beef patty, american cheese, lettuce, tomato, pickles.', price: 12.00, cat: 'burgers', rating: 4.7, img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80', tag: '' },
+    { id: 'p8', name: 'Margherita Pizza', desc: 'San Marzano tomato, fresh mozzarella, basil, olive oil.', price: 15.50, cat: 'pizza', rating: 4.8, img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80', tag: '' },
+    { id: 'p9', name: 'Spicy Arrabbiata', desc: 'Penne, spicy tomato sauce, chili flakes, garlic, herbs.', price: 14.20, cat: 'pasta', rating: 4.6, img: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&q=80', tag: 'Spicy' },
+    { id: 'p10', name: 'Salmon Avocado Roll', desc: 'Fresh salmon, creamy avocado, sesame, sushi rice.', price: 16.80, cat: 'sushi', rating: 4.8, img: 'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=600&q=80', tag: '' },
+    { id: 'p11', name: 'Mediterranean Bowl', desc: 'Quinoa, chickpeas, hummus, feta, cherry tomato, olives.', price: 13.40, cat: 'salads', rating: 4.7, img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80', tag: 'Healthy' },
+    { id: 'p12', name: 'Cheesecake Classic', desc: 'New York style cheesecake, graham crust, berry coulis.', price: 8.90, cat: 'desserts', rating: 4.8, img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&q=80', tag: '' }
+  ],
+  orders: [
+    { id: 'ORD-2041', customer: 'Sarah Mitchell', items: 3, total: 48.50, status: 'Delivered', date: '2025-06-10', avatar: 'https://i.pravatar.cc/100?img=32' },
+    { id: 'ORD-2042', customer: 'James Carter', items: 2, total: 29.80, status: 'Preparing', date: '2025-06-10', avatar: 'https://i.pravatar.cc/100?img=12' },
+    { id: 'ORD-2043', customer: 'Priya Sharma', items: 4, total: 62.40, status: 'Out for Delivery', date: '2025-06-10', avatar: 'https://i.pravatar.cc/100?img=45' },
+    { id: 'ORD-2044', customer: 'Michael Brown', items: 1, total: 18.90, status: 'Pending', date: '2025-06-09', avatar: 'https://i.pravatar.cc/100?img=15' },
+    { id: 'ORD-2045', customer: 'Emily Davis', items: 5, total: 87.20, status: 'Delivered', date: '2025-06-09', avatar: 'https://i.pravatar.cc/100?img=47' },
+    { id: 'ORD-2046', customer: 'David Wilson', items: 2, total: 35.40, status: 'Cancelled', date: '2025-06-08', avatar: 'https://i.pravatar.cc/100?img=14' },
+    { id: 'ORD-2047', customer: 'Sarah Mitchell', items: 3, total: 41.30, status: 'Delivered', date: '2025-06-08', avatar: 'https://i.pravatar.cc/100?img=32' },
+    { id: 'ORD-2048', customer: 'Priya Sharma', items: 2, total: 27.60, status: 'Confirmed', date: '2025-06-08', avatar: 'https://i.pravatar.cc/100?img=45' }
+  ],
+  customers: [
+    { id: 'c1', name: 'Sarah Mitchell', email: 'sarah@example.com', orders: 12, spent: 486.20, avatar: 'https://i.pravatar.cc/100?img=32', status: 'Active' },
+    { id: 'c2', name: 'James Carter', email: 'james@example.com', orders: 8, spent: 312.40, avatar: 'https://i.pravatar.cc/100?img=12', status: 'Active' },
+    { id: 'c3', name: 'Priya Sharma', email: 'priya@example.com', orders: 15, spent: 720.10, avatar: 'https://i.pravatar.cc/100?img=45', status: 'Active' },
+    { id: 'c4', name: 'Michael Brown', email: 'michael@example.com', orders: 3, spent: 98.30, avatar: 'https://i.pravatar.cc/100?img=15', status: 'Active' },
+    { id: 'c5', name: 'Emily Davis', email: 'emily@example.com', orders: 21, spent: 1042.80, avatar: 'https://i.pravatar.cc/100?img=47', status: 'Active' },
+    { id: 'c6', name: 'David Wilson', email: 'david@example.com', orders: 1, spent: 35.40, avatar: 'https://i.pravatar.cc/100?img=14', status: 'Inactive' }
+  ],
+  cart: {},
+  favorites: {},
+  settings: { deliveryFee: 4.99, minOrder: 15 },
+  activeCategory: 'all'
+};
+
+// Load persisted state
+function loadState() {
+  try {
+    const saved = localStorage.getItem(LS_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+    }
+  } catch (e) { console.warn('State load failed', e); }
+}
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+const money = (n) => '$' + Number(n).toFixed(2);
+
+function toast(msg, type = '') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle-2' : type === 'error' ? 'x-circle' : 'info'}" style="width:18px;height:18px"></i><span>${msg}</span>`;
+  $('#toastStack').appendChild(el);
+  lucide.createIcons();
+  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateX(40px)'; }, 2500);
+  setTimeout(() => el.remove(), 3000);
+}
+
+function refreshIcons() { if (window.lucide) lucide.createIcons(); }
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('dineflow_theme', next);
+  refreshThemeIcon();
+  if (window._charts) { renderCharts(); }
+}
+function refreshThemeIcon() {
+  const icon = $('#themeIcon');
+  if (!icon) return;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+  refreshIcons();
+}
+function initTheme() {
+  const saved = localStorage.getItem('dineflow_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  refreshThemeIcon();
+}
+
+/* ============================================================
+   VIEW SWITCHING
+   ============================================================ */
+function showAdmin() {
+  $('#customerApp').classList.add('hidden');
+  $('#adminApp').classList.remove('hidden');
+  window.scrollTo(0, 0);
+  setTimeout(() => { renderAdminOverview(); refreshIcons(); }, 50);
+  if (window.innerWidth <= 1024) $('#sidebarToggle').style.display = 'flex';
+}
+function showCustomer() {
+  $('#adminApp').classList.add('hidden');
+  $('#customerApp').classList.remove('hidden');
+  window.scrollTo(0, 0);
+  refreshIcons();
+}
+function toggleSidebar() {
+  $('#adminSidebar').classList.toggle('open');
+}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+function toggleMobileMenu() {
+  $('#mobileMenu').classList.toggle('open');
+}
+
+/* ============================================================
+   MENU / PRODUCTS
+   ============================================================ */
+function renderCategories() {
+  const el = $('#categoryScroll');
+  el.innerHTML = `
+    <div class="cat-pill ${state.activeCategory === 'all' ? 'active' : ''}" onclick="setCategory('all')">
+      <span class="cat-emoji">🍽️</span><span class="cat-name">All</span>
+    </div>
+    ${state.categories.map(c => `
+      <div class="cat-pill ${state.activeCategory === c.id ? 'active' : ''}" onclick="setCategory('${c.id}')">
+        <span class="cat-emoji">${c.emoji}</span><span class="cat-name">${c.name}</span>
+      </div>`).join('')}
+  `;
+}
+function setCategory(cat) {
+  state.activeCategory = cat;
+  renderCategories();
+  renderMenu();
+}
+
+function renderMenu() {
+  const q = ($('#menuSearch')?.value || '').toLowerCase();
+  let items = state.products;
+  if (state.activeCategory !== 'all') items = items.filter(p => p.cat === state.activeCategory);
+  if (q) items = items.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+
+  const grid = $('#productGrid');
+  if (!items.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted)">
+      <i data-lucide="search-x" style="width:40px;height:40px;margin-bottom:12px"></i>
+      <p>No dishes match your search.</p>
+    </div>`;
+    refreshIcons();
+    return;
+  }
+  grid.innerHTML = items.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ''}
+        <button class="fav-btn ${state.favorites[p.id] ? 'active' : ''}" onclick="toggleFav('${p.id}',event)">
+          <i data-lucide="heart" style="width:18px;height:18px;${state.favorites[p.id] ? 'fill:currentColor' : ''}"></i>
+        </button>
+      </div>
+      <div class="product-body">
+        <div class="product-meta">
+          <div class="product-rating"><i data-lucide="star" class="star" style="width:14px;height:14px"></i> ${p.rating}</div>
+          <span class="badge badge-grey">${state.categories.find(c => c.id === p.cat)?.name || ''}</span>
+        </div>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-foot">
+          <div class="product-price">${money(p.price)}</div>
+          <button class="add-btn" onclick="addToCart('${p.id}')" title="Add to cart">
+            <i data-lucide="plus" style="width:20px;height:20px"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  refreshIcons();
+}
+
+function toggleFav(id, e) {
+  e.stopPropagation();
+  state.favorites[id] = !state.favorites[id];
+  saveState();
+  renderMenu();
+  toast(state.favorites[id] ? 'Added to favorites' : 'Removed from favorites', state.favorites[id] ? 'success' : '');
+}
+
+/* ============================================================
+   CART
+   ============================================================ */
+function addToCart(id) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  state.cart[id] = (state.cart[id] || 0) + 1;
+  saveState();
+  updateCartUI();
+  toast(`${p.name} added to cart`, 'success');
+}
+function removeFromCart(id) {
+  delete state.cart[id];
+  saveState();
+  updateCartUI();
+}
+function changeQty(id, delta) {
+  state.cart[id] = (state.cart[id] || 0) + delta;
+  if (state.cart[id] <= 0) delete state.cart[id];
+  saveState();
+  updateCartUI();
+}
+
+function cartTotals() {
+  let subtotal = 0;
+  Object.entries(state.cart).forEach(([id, qty]) => {
+    const p = state.products.find(x => x.id === id);
+    if (p) subtotal += p.price * qty;
+  });
+  const delivery = subtotal > 0 ? state.settings.deliveryFee : 0;
+  return { subtotal, delivery, total: subtotal + delivery };
+}
+
+function updateCartUI() {
+  const count = Object.values(state.cart).reduce((a, b) => a + b, 0);
+  $('#cartCount').textContent = count;
+  const items = $('#cartItems');
+  const entries = Object.entries(state.cart);
+  if (!entries.length) {
+    items.innerHTML = `<div class="cart-empty">
+      <div class="cart-empty-icon"><i data-lucide="shopping-bag" style="width:32px;height:32px"></i></div>
+      <h4>Your cart is empty</h4>
+      <p>Add some delicious dishes to get started.</p>
+    </div>`;
+    refreshIcons();
+  } else {
+    items.innerHTML = entries.map(([id, qty]) => {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return '';
+      return `<div class="cart-item">
+        <img src="${p.img}" class="cart-item-img" alt="${p.name}" />
+        <div class="cart-item-info">
+          <div class="cart-item-name">${p.name}</div>
+          <div class="cart-item-price">${money(p.price * qty)}</div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty('${id}',-1)"><i data-lucide="minus" style="width:14px;height:14px"></i></button>
+            <span class="qty-val">${qty}</span>
+            <button class="qty-btn" onclick="changeQty('${id}',1)"><i data-lucide="plus" style="width:14px;height:14px"></i></button>
+            <button class="remove-btn" onclick="removeFromCart('${id}')">
+              <i data-lucide="trash-2" style="width:12px;height:12px"></i> Remove
+            </button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    refreshIcons();
+  }
+  const t = cartTotals();
+  $('#cartSubtotal').textContent = money(t.subtotal);
+  $('#cartDelivery').textContent = money(t.delivery);
+  $('#cartTotal').textContent = money(t.total);
+}
+
+function openCart() {
+  $('#cartDrawer').classList.add('open');
+  $('#overlay').classList.add('show');
+  updateCartUI();
+}
+function closeCart() {
+  $('#cartDrawer').classList.remove('open');
+  $('#overlay').classList.remove('show');
+}
+
+function checkout() {
+  const t = cartTotals();
+  if (t.subtotal === 0) return toast('Your cart is empty', 'error');
+  if (t.subtotal < state.settings.minOrder) {
+    return toast(`Minimum order is ${money(state.settings.minOrder)}`, 'error');
+  }
+  closeModal();
+  openModal(`
+    <div class="modal-header">
+      <h3>Checkout (Demo)</h3>
+      <button class="btn-ghost" onclick="closeModal()"><i data-lucide="x" style="width:22px;height:22px"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" placeholder="John Doe" id="coName" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input class="form-input" placeholder="+1 (555) 000-0000" id="coPhone" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Address</label>
+        <textarea class="form-textarea" placeholder="Street, city, zip" id="coAddress"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Payment Method</label>
+        <select class="form-select" id="coPay">
+          <option>Cash on Delivery</option>
+          <option>Card (Demo)</option>
+        </select>
+      </div>
+      <div style="background:var(--bg-muted);padding:16px;border-radius:12px;margin-top:16px">
+        <div class="cart-row"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
+        <div class="cart-row"><span>Delivery</span><span>${money(t.delivery)}</span></div>
+        <div class="cart-row total" style="margin:0;padding:8px 0 0;border-top:1px solid var(--border)"><span>Total</span><span>${money(t.total)}</span></div>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:14px;text-align:center">This is a demo. No real payment will be processed.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="placeOrder()">Place Order</button>
+    </div>
+  `);
+}
+
+function placeOrder() {
+  const name = $('#coName').value.trim();
+  const phone = $('#coPhone').value.trim();
+  const address = $('#coAddress').value.trim();
+  if (!name || !phone || !address) return toast('Please fill all fields', 'error');
+
+  const t = cartTotals();
+  const orderId = 'ORD-' + (2049 + state.orders.length);
+  const itemsCount = Object.values(state.cart).reduce((a, b) => a + b, 0);
+
+  state.orders.unshift({
+    id: orderId,
+    customer: name,
+    items: itemsCount,
+    total: t.total,
+    status: 'Pending',
+    date: new Date().toISOString().slice(0, 10),
+    avatar: `https://i.pravatar.cc/100?u=${encodeURIComponent(name)}`
+  });
+  state.cart = {};
+  saveState();
+  closeModal();
+  closeCart();
+  updateCartUI();
+
+  openModal(`
+    <div class="modal-body" style="text-align:center;padding:40px 24px">
+      <div style="width:70px;height:70px;margin:0 auto 20px;border-radius:50%;background:#DCFCE7;color:var(--success);display:flex;align-items:center;justify-content:center">
+        <i data-lucide="check-circle-2" style="width:36px;height:36px"></i>
+      </div>
+      <h3 style="font-size:24px;margin-bottom:8px">Order placed!</h3>
+      <p style="color:var(--text-muted);margin-bottom:20px">Your order <strong>${orderId}</strong> has been received. This is a demo — no payment was processed.</p>
+      <button class="btn btn-primary" onclick="closeModal()">Done</button>
+    </div>
+  `);
+  refreshIcons();
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+function openModal(html) {
+  $('#modalContent').innerHTML = html;
+  $('#modalWrap').classList.add('show');
+  refreshIcons();
+}
+function closeModal() {
+  $('#modalWrap').classList.remove('show');
+}
+
+/* ============================================================
+   ADMIN — OVERVIEW
+   ============================================================ */
+function renderAdminOverview() {
+  const revenue = state.orders.filter(o => o.status !== 'Cancelled').reduce((a, o) => a + o.total, 0);
+  const totalOrders = state.orders.length;
+  const totalCustomers = state.customers.length;
+  const avg = totalOrders ? revenue / totalOrders : 0;
+
+  $('#statsGrid').innerHTML = `
+    ${statCard('dollar-sign','orange','Total Revenue', money(revenue), '+12.4%','up')}
+    ${statCard('receipt','blue','Total Orders', totalOrders, '+8.1%','up')}
+    ${statCard('users','green','Total Customers', totalCustomers, '+5.6%','up')}
+    ${statCard('trending-up','purple','Avg. Order Value', money(avg), '-2.3%','down')}
+  `;
+  refreshIcons();
+
+  renderCharts();
+  renderPopList();
+  renderRecentOrders();
+}
+
+function statCard(icon, color, label, value, trend, dir) {
+  return `<div class="stat-card">
+    <div class="stat-head">
+      <div class="stat-icon ${color}"><i data-lucide="${icon}" style="width:20px;height:20px"></i></div>
+      <div class="stat-trend ${dir}">
+        <i data-lucide="${dir === 'up' ? 'arrow-up-right' : 'arrow-down-right'}" style="width:13px;height:13px"></i>${trend}
+      </div>
+    </div>
+    <div class="stat-label">${label}</div>
+    <div class="stat-value">${value}</div>
+  </div>`;
+}
+
+let revenueChart, ordersChart, analyticsChart;
+
+function chartColors() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  return {
+    text: isDark ? '#9A948C' : '#8A857C',
+    grid: isDark ? '#2E2E36' : '#ECE7DF',
+    orange: '#FF6B2C',
+    charcoal: '#1A1A1D'
+  };
+}
+
+function renderCharts() {
+  const c = chartColors();
+  Chart.defaults.font.family = "Inter, sans-serif";
+  Chart.defaults.color = c.text;
+
+  // Revenue
+  if (revenueChart) revenueChart.destroy();
+  const revCtx = document.getElementById('revenueChart');
+  if (revCtx) {
+    const gradient = revCtx.getContext('2d').createLinearGradient(0, 0, 0, 280);
+    gradient.addColorStop(0, 'rgba(255,107,44,.35)');
+    gradient.addColorStop(1, 'rgba(255,107,44,0)');
+    revenueChart = new Chart(revCtx, {
+      type: 'line',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label: 'Revenue ($)',
+          data: [420, 580, 490, 720, 860, 1240, 980],
+          borderColor: c.orange,
+          backgroundColor: gradient,
+          borderWidth: 2.5,
+          tension: .4,
+          fill: true,
+          pointBackgroundColor: c.orange,
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          pointRadius: 4,
+          pointHoverRadius: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.text } },
+          y: { grid: { color: c.grid }, ticks: { color: c.text, callback: v => '$' + v } }
+        }
+      }
+    });
+  }
+
+  // Orders (doughnut)
+  if (ordersChart) ordersChart.destroy();
+  const ordCtx = document.getElementById('ordersChart');
+  if (ordCtx) {
+    const statuses = ['Pending','Confirmed','Preparing','Out for Delivery','Delivered','Cancelled'];
+    const colors = ['#F59E0B','#2563EB','#7C3AED','#FF6B2C','#16A34A','#DC2626'];
+    const counts = statuses.map(s => state.orders.filter(o => o.status === s).length);
+    ordersChart = new Chart(ordCtx, {
+      type: 'doughnut',
+      data: {
+        labels: statuses,
+        datasets: [{ data: counts, backgroundColor: colors, borderWidth: 0, hoverOffset: 6 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        cutout: '65%',
+        plugins: {
+          legend: { position: 'bottom', labels: { color: c.text, boxWidth: 10, padding: 14, font: { size: 11 } } }
+        }
+      }
+    });
+  }
+
+  // Analytics
+  if (analyticsChart) analyticsChart.destroy();
+  const aCtx = document.getElementById('analyticsChart');
+  if (aCtx) {
+    analyticsChart = new Chart(aCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets: [{
+          label: 'Revenue ($)',
+          data: [14200, 16800, 15400, 19200, 21500, 24800],
+          backgroundColor: c.orange,
+          borderRadius: 8,
+          barThickness: 34
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: c.text } },
+          y: { grid: { color: c.grid }, ticks: { color: c.text, callback: v => '$' + (v/1000) + 'k' } }
+        }
+      }
+    });
+  }
+
+  // Analytics stats
+  const avgOrder = state.orders.length ? state.orders.reduce((a,o)=>a+o.total,0)/state.orders.length : 0;
+  if ($('#avgOrderAnalytics')) $('#avgOrderAnalytics').textContent = money(avgOrder);
+  if ($('#repeatCustomersAnalytics')) $('#repeatCustomersAnalytics').textContent = state.customers.filter(c => c.orders > 5).length;
+  if ($('#completionRateAnalytics')) {
+    const completed = state.orders.filter(o => o.status === 'Delivered').length;
+    $('#completionRateAnalytics').textContent = state.orders.length ? Math.round(completed/state.orders.length*100) + '%' : '0%';
+  }
+  if ($('#topCategoryAnalytics')) $('#topCategoryAnalytics').textContent = 'Burgers';
+}
+
+function renderPopList() {
+  const top = [...state.products].sort((a,b) => b.rating - a.rating).slice(0, 4);
+  $('#popList').innerHTML = top.map((p, i) => {
+    const pct = 100 - i * 15;
+    return `<div class="pop-item">
+      <img src="${p.img}" class="pop-img" alt="${p.name}" />
+      <div class="pop-info">
+        <div class="pop-name">${p.name}</div>
+        <div class="pop-meta">${p.rating}★ · ${state.categories.find(c=>c.id===p.cat)?.name}</div>
+      </div>
+      <div class="pop-bar"><div class="pop-bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderRecentOrders() {
+  const rows = state.orders.slice(0, 5).map(o => `
+    <tr>
+      <td><strong>${o.id}</strong></td>
+      <td>
+        <div class="table-user">
+          <img src="${o.avatar}" style="width:30px;height:30px;border-radius:50%;object-fit:cover" alt="" />
+          ${o.customer}
+        </div>
+      </td>
+      <td>${money(o.total)}</td>
+      <td><span class="badge ${statusBadge(o.status)}">${o.status}</span></td>
+    </tr>
+  `).join('');
+  $('#recentOrders').innerHTML = `<table class="data-table"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function statusBadge(status) {
+  const map = {
+    'Pending': 'badge-warning',
+    'Confirmed': 'badge-info',
+    'Preparing': 'badge-info',
+    'Out for Delivery': 'badge-orange',
+    'Delivered': 'badge-success',
+    'Cancelled': 'badge-danger'
+  };
+  return map[status] || 'badge-grey';
+}
+
+/* ============================================================
+   ADMIN — ORDERS
+   ============================================================ */
+let orderFilter = 'All';
+function renderOrders() {
+  const statuses = ['All','Pending','Confirmed','Preparing','Out for Delivery','Delivered','Cancelled'];
+  $('#orderFilters').innerHTML = statuses.map(s => `
+    <button class="chip ${orderFilter === s ? 'active' : ''}" onclick="setOrderFilter('${s}')">${s}</button>
+  `).join('');
+
+  let list = state.orders;
+  if (orderFilter !== 'All') list = list.filter(o => o.status === orderFilter);
+
+  const rows = list.map(o => `
+    <tr>
+      <td><strong>${o.id}</strong></td>
+      <td>
+        <div class="table-user">
+          <img src="${o.avatar}" style="width:34px;height:34px;border-radius:50%;object-fit:cover" alt="" />
+          ${o.customer}
+        </div>
+      </td>
+      <td>${o.items} items</td>
+      <td>${money(o.total)}</td>
+      <td><span class="badge ${statusBadge(o.status)}">${o.status}</span></td>
+      <td>${o.date}</td>
+      <td>
+        <div class="table-actions">
+          <button class="icon-btn" title="Update status" onclick="openOrderStatus('${o.id}')"><i data-lucide="refresh-cw" style="width:15px;height:15px"></i></button>
+          <button class="icon-btn danger" title="Delete" onclick="deleteOrder('${o.id}')"><i data-lucide="trash-2" style="width:15px;height:15px"></i></button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+  $('#ordersTable').innerHTML = list.length
+    ? `<table class="data-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
+    : `<div style="padding:60px 20px;text-align:center;color:var(--text-muted)">No orders in this filter.</div>`;
+  refreshIcons();
+}
+function setOrderFilter(s) { orderFilter = s; renderOrders(); }
+
+function openOrderStatus(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  const statuses = ['Pending','Confirmed','Preparing','Out for Delivery','Delivered','Cancelled'];
+  openModal(`
+    <div class="modal-header">
+      <h3>Update ${o.id}</h3>
+      <button class="btn-ghost" onclick="closeModal()"><i data-lucide="x" style="width:22px;height:22px"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Order Status</label>
+        <select class="form-select" id="orderNewStatus">
+          ${statuses.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveOrderStatus('${o.id}')">Save</button>
+    </div>
+  `);
+  refreshIcons();
+}
+function saveOrderStatus(id) {
+  const status = $('#orderNewStatus').value;
+  const o = state.orders.find(x => x.id === id);
+  if (o) { o.status = status; saveState(); }
+  closeModal();
+  renderOrders();
+  renderAdminOverview();
+  toast('Order status updated', 'success');
+}
+function deleteOrder(id) {
+  if (!confirm('Delete this order?')) return;
+  state.orders = state.orders.filter(o => o.id !== id);
+  saveState(); renderOrders(); renderAdminOverview();
+  toast('Order deleted', 'success');
+}
+
+/* ============================================================
+   ADMIN — PRODUCTS
+   ============================================================ */
+function renderProducts() {
+  const rows = state.products.map(p => `
+    <tr>
+      <td><img src="${p.img}" style="width:44px;height:44px;border-radius:8px;object-fit:cover" alt="" /></td>
+      <td><strong>${p.name}</strong><div style="font-size:12px;color:var(--text-muted)">${p.desc.slice(0,40)}…</div></td>
+      <td>${state.categories.find(c=>c.id===p.cat)?.name || p.cat}</td>
+      <td>${money(p.price)}</td>
+      <td>${p.rating}★</td>
+      <td>
+        <div class="table-actions">
+          <button class="icon-btn" title="Edit" onclick="openProductModal('${p.id}')"><i data-lucide="pencil" style="width:15px;height:15px"></i></button>
+          <button class="icon-btn danger" title="Delete" onclick="deleteProduct('${p.id}')"><i data-lucide="trash-2" style="width:15px;height:15px"></i></button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+  $('#productsTable').innerHTML = `<table class="data-table"><thead><tr><th></th><th>Product</th><th>Category</th><th>Price</th><th>Rating</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  refreshIcons();
+}
+
+function openProductModal(id) {
+  const p = id ? state.products.find(x => x.id === id) : { id: '', name: '', desc: '', price: 0, cat: 'burgers', rating: 4.5, img: '', tag: '' };
+  const isEdit = !!id;
+  openModal(`
+    <div class="modal-header">
+      <h3>${isEdit ? 'Edit Product' : 'Add Product'}</h3>
+      <button class="btn-ghost" onclick="closeModal()"><i data-lucide="x" style="width:22px;height:22px"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Name</label><input class="form-input" id="pName" value="${p.name}" /></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="pDesc">${p.desc}</textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Price ($)</label><input class="form-input" type="number" step="0.01" id="pPrice" value="${p.price}" /></div>
+        <div class="form-group"><label class="form-label">Rating</label><input class="form-input" type="number" step="0.1" min="0" max="5" id="pRating" value="${p.rating}" /></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="pCat">${state.categories.map(c => `<option value="${c.id}" ${p.cat === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}</select>
+      </div>
+      <div class="form-group"><label class="form-label">Image URL</label><input class="form-input" id="pImg" value="${p.img}" placeholder="https://..." /></div>
+      <div class="form-group"><label class="form-label">Tag (optional)</label><input class="form-input" id="pTag" value="${p.tag || ''}" placeholder="Bestseller" /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProduct('${p.id}')">${isEdit ? 'Save' : 'Create'}</button>
+    </div>
+  `);
+  refreshIcons();
+}
+
+function saveProduct(id) {
+  const name = $('#pName').value.trim();
+  const price = parseFloat($('#pPrice').value);
+  if (!name || isNaN(price)) return toast('Name and price are required', 'error');
+  const data = {
+    name, price,
+    desc: $('#pDesc').value.trim(),
+    rating: parseFloat($('#pRating').value) || 4.5,
+    cat: $('#pCat').value,
+    img: $('#pImg').value.trim() || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80',
+    tag: $('#pTag').value.trim()
+  };
+  if (id) {
+    const p = state.products.find(x => x.id === id);
+    Object.assign(p, data);
+    toast('Product updated', 'success');
+  } else {
+    state.products.push({ id: 'p' + Date.now(), ...data });
+    toast('Product added', 'success');
+  }
+  saveState();
+  closeModal();
+  renderProducts();
+  renderMenu();
+  renderAdminOverview();
+}
+function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  state.products = state.products.filter(p => p.id !== id);
+  saveState(); renderProducts(); renderMenu(); renderAdminOverview();
+  toast('Product deleted', 'success');
+}
+
+/* ============================================================
+   ADMIN — CUSTOMERS
+   ============================================================ */
+function renderCustomers() {
+  const q = ($('#customerSearch')?.value || '').toLowerCase();
+  let list = state.customers;
+  if (q) list = list.filter(c => c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q));
+  const rows = list.map(c => `
+    <tr>
+      <td>
+        <div class="table-user">
+          <img src="${c.avatar}" style="width:36px;height:36px;border-radius:50%;object-fit:cover" alt="" />
+          <div><strong>${c.name}</strong><div style="font-size:12px;color:var(--text-muted)">${c.email}</div></div>
+        </div>
+      </td>
+      <td>${c.orders}</td>
+      <td>${money(c.spent)}</td>
+      <td><span class="badge ${c.status === 'Active' ? 'badge-success' : 'badge-grey'}">${c.status}</span></td>
+      <td>
+        <div class="table-actions">
+          <button class="icon-btn danger" title="Delete" onclick="deleteCustomer('${c.id}')"><i data-lucide="trash-2" style="width:15px;height:15px"></i></button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+  $('#customersTable').innerHTML = `<table class="data-table"><thead><tr><th>Customer</th><th>Orders</th><th>Spent</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  refreshIcons();
+}
+function deleteCustomer(id) {
+  if (!confirm('Delete this customer?')) return;
+  state.customers = state.customers.filter(c => c.id !== id);
+  saveState(); renderCustomers(); renderAdminOverview();
+  toast('Customer deleted', 'success');
+}
+
+/* ============================================================
+   ADMIN — SETTINGS
+   ============================================================ */
+function saveSettings() {
+  state.settings.deliveryFee = parseFloat($('#setDeliveryFee').value) || 4.99;
+  state.settings.minOrder = parseFloat($('#setMinOrder').value) || 15;
+  saveState();
+  updateCartUI();
+  toast('Settings saved', 'success');
+}
+
+/* ============================================================
+   ADMIN — PAGE SWITCH
+   ============================================================ */
+function switchAdminPage(page) {
+  $$('.admin-page').forEach(p => p.classList.remove('active'));
+  const el = $('#page-' + page);
+  if (el) el.classList.add('active');
+  $$('.admin-link').forEach(l => l.classList.toggle('active', l.dataset.admin === page));
+  const titles = { overview: 'Overview', orders: 'Orders', products: 'Products', customers: 'Customers', analytics: 'Analytics', settings: 'Settings' };
+  $('#adminPageTitle').textContent = titles[page] || 'Dashboard';
+  refreshIcons();
+
+  if (page === 'overview') renderAdminOverview();
+  if (page === 'orders') renderOrders();
+  if (page === 'products') renderProducts();
+  if (page === 'customers') renderCustomers();
+  if (page === 'analytics') setTimeout(renderCharts, 60);
+
+  if (window.innerWidth <= 1024) $('#adminSidebar').classList.remove('open');
+}
+
+function adminGlobalSearch(v) {
+  const q = v.toLowerCase();
+  if (!q) return;
+  if (state.orders.some(o => o.id.toLowerCase().includes(q) || o.customer.toLowerCase().includes(q))) {
+    switchAdminPage('orders');
+  } else if (state.products.some(p => p.name.toLowerCase().includes(q))) {
+    switchAdminPage('products');
+  } else if (state.customers.some(c => c.name.toLowerCase().includes(q))) {
+    switchAdminPage('customers');
+  }
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function goCustomerHome(e) { if (e) e.preventDefault(); showCustomer(); scrollToSection('home'); }
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  initTheme();
+  renderCategories();
+  renderMenu();
+  updateCartUI();
+  renderAdminOverview();
+  refreshIcons();
+});
+window.addEventListener('resize', () => {
+  if (window.innerWidth <= 1024) {
+    $('#sidebarToggle').style.display = 'flex';
+  } else {
+    $('#sidebarToggle').style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
